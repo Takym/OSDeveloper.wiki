@@ -65,46 +65,47 @@ A value thet can be written in multiple line has a "type terminator" to indicate
 The recommended charset is UTF-16.
 So, OSDeveloper can only read a UTF-16 encoded text file.
 
-## バイナリ形式
-バイナリ形式ではファイルの先頭にヘッダー情報が保存されています。
-ヘッダー情報には以下の様な情報が保存されています。
-|名前          |オフセット (16進数)|サイズ (バイト単位)|説明                                                                   |
-|:-------------|------------------:|------------------:|:----------------------------------------------------------------------|
-|署名          |                +00|                4 B|ファイルの識別用です。値は常に「62 59 43 4E」です。                    |
-|キー名モード  |                +04|                1 B|キーの名前に関するフラグを保持しています。詳しくは後述します。         |
-|バージョン情報|                +05|                3 B|ファイルを書き込んだパーサーの種類を表します。現在は「00 00 00」です。 |
-|予約済み      |                +08|                4 B|現在はまだ利用されていません。常に「0xFFh」で埋めて置く事を推奨します。|
-|キーの数      |                +0C|                4 B|ルートセクション内のキーの数です。全体のキーの数ではありません。       |
-|              |                   |                   |この値は符号無し32ビットです。                                         |
-キー名モードは、以下の様な情報(フラグ)が保存されています。
-|左からのビット数|内容                                                                                                     |
-|---------------:|:--------------------------------------------------------------------------------------------------------|
-|             1-2|キーの名前の大きさを表す数字の大きさです。                                                               |
-|                |「00」の場合は8ビット、「01」の場合は16ビット、「10」の場合は32ビット、「11」の場合は64ビットになります。|
-|                |ただし、現在は64ビットは利用していません。                                                               |
-|               3|キーの名前の文字コートの種類を表します。                                                                 |
-|                |「0」の場合は「UTF-16」、「1」の場合は「ASCII」になります。                                              |
-|             4-8|未使用です。
-ヘッダー情報の後ろには、ヘッダーで指定された「キーの数」だけキーが存在しています。
-キーは以下の様に保存されています。
-|名前        |オフセット (16進数)|サイズ (バイト単位)|説明                                                            |
-|:-----------|------------------:|------------------:|:---------------------------------------------------------------|
-|名前の大きさ|                +00|                ? B|キー名の長さです。この値のサイズはキー名モードに依存しています。|
-|名前        |                +??|                ? B|キーの名前です。文字コードはキー名モードに依存しています。      |
-|型識別子    |                +??|                1 B|キーの種類です。                                                |
-|値          |                +??|                ? B|キーの値です。型によって書き方が違います。                      |
+## The Binary Format
+In the binary format, the header information is saved on the beginning of a file.
+The header information contains below:
+|Name               |Offset (Hex)|Size (Bytes)|Description                                                           |
+|:------------------|-----------:|-----------:|:---------------------------------------------------------------------|
+|Signature          |         +00|         4 B|For file recognition. The value must be "62 59 43 4E".                |
+|Key Name Mode      |         +04|         1 B|Flags of the key name. Described later.                               |
+|Version Information|         +05|         3 B|Representing the type of perser that wrote a file. Now is "00 00 00". |
+|Reserved           |         +08|         4 B|Unused and recommended to fill whole fields with "0xFFh".             |
+|Count of Keys      |         +0C|         4 B|Count of keys in the root section. This is not count of whole keys in |
+|                   |            |            |the file. This value is un unsigned 32-bit integer.                   |
+Key Name Mode contains below:
+|Position from left|Contents                                                    |
+|-----------------:|:-----------------------------------------------------------|
+|               1-2|Size of the number representing the length of the key name. |
+|                  |"00": 8-bit, "01": 16-bit, "10": 32-bit, "11": 64-bit.      |
+|                  |But, 64-bit is not enabled now.                             |
+|                 3|Charset of the key name.                                    |
+|                  |"0": UTF-16, "1": ASCII                                     |
+|               4-8|Unused.                                                     |
+After the header, there is keys 
+After the header information, there are keys as many as the "number of keys" specified in the header.
+Key contains below:
+|Name           |Offset (Hex)|Size (Bytes)|Description                                                       |
+|:--------------|-----------:|-----------:|:-----------------------------------------------------------------|
+|Size of Name   |         +00|         ? B|Size of key name. Size of this value is depends on Key Name Mode. |
+|Name           |         +??|         ? B|Name of key. Encoding is depends on Key Name Mode.                |
+|Type Identifier|         +??|         1 B|Type of key.                                                      |
+|Value          |         +??|         ? B|Value of key. A different format for different types.             |
 
-## 同名のキー
-同じセクションの中の同名のキーは、後に定義したキーの値が優先されます。
+## Same Key Name
+If there is a same key name in the same section, a key that defined later is prioritized.
 
-## 型一覧
-Yenconのキーの種類を説明します。
+## Type List
+Describes types of keys of Yencon.
 
-### 空値
- * バイナリ形式での型識別子: 「0x00h」
- * テキスト形式での型指定子: 「_」
- * テキスト形式での型終了子: 無し
- * 値がNULLまたは空である事を表します。
+### Null Value
+ * Type Identifier in The Binary Format: "0x00h"
+ * Type Specifier  in The Text   Format: "_"
+ * Type Terminator in The Text   Format: nothing
+ * Represents null or empty value.
 
 ### コメント
  * バイナリ形式での型識別子: 「0xFFh」
