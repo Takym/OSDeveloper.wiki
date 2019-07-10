@@ -59,11 +59,11 @@ An equal sign must be half-width (ASCII).
 Name="String Value"
 ```
 A key can define 1 per a line.
-2つのキーを同じ行に書く事はできません。
-また、値の先頭の文字を型指定子と呼びます。
-複数行で書く事ができる値には、最後には型終了子と呼ばれる、値が終わった事を表す文字が存在します。
-文字コードは「UTF-16」が推奨されます。
-OSDeveloperでは「UTF-16」以外のテキスト形式は読み込めません。
+One line can contain only one key.
+First character at the value is called a "type specifier".
+A value thet can be written in multiple line has a "type terminator" to indicate the end.
+The recommended charset is UTF-16.
+So, OSDeveloper can only read a UTF-16 encoded text file.
 
 ## バイナリ形式
 バイナリ形式ではファイルの先頭にヘッダー情報が保存されています。
