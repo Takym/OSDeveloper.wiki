@@ -68,6 +68,7 @@ So, OSDeveloper can only read a UTF-16 encoded text file.
 ## The Binary Format
 In the binary format, the header information is saved on the beginning of a file.
 The header information contains below:
+
 |Name               |Offset (Hex)|Size (Bytes)|Description                                                           |
 |:------------------|-----------:|-----------:|:---------------------------------------------------------------------|
 |Signature          |         +00|         4 B|For file recognition. The value must be "62 59 43 4E".                |
@@ -76,7 +77,9 @@ The header information contains below:
 |Reserved           |         +08|         4 B|Unused and recommended to fill whole fields with "0xFFh".             |
 |Count of Keys      |         +0C|         4 B|Count of keys in the root section. This is not count of whole keys in |
 |                   |            |            |the file. This value is un unsigned 32-bit integer.                   |
+
 Key Name Mode contains below:
+
 |Position from left|Contents                                                    |
 |-----------------:|:-----------------------------------------------------------|
 |               1-2|Size of the number representing the length of the key name. |
@@ -85,9 +88,11 @@ Key Name Mode contains below:
 |                 3|Charset of the key name.                                    |
 |                  |"0": UTF-16, "1": ASCII                                     |
 |               4-8|Unused.                                                     |
+
 After the header, there is keys 
 After the header information, there are keys as many as the "number of keys" specified in the header.
 Key contains below:
+
 |Name           |Offset (Hex)|Size (Bytes)|Description                                                       |
 |:--------------|-----------:|-----------:|:-----------------------------------------------------------------|
 |Size of Name   |         +00|         ? B|Size of key name. Size of this value is depends on Key Name Mode. |
@@ -115,6 +120,7 @@ Describes types of keys of Yencon.
  * キー名は省略する事ができます。
  * キー名が省略された場合、システム上では一時的なGUIDが割り当てられます。
  * バイナリ形式では以下の様に表します。これは文字列と同じ様な形式です。
+
 |名前    |オフセット (16進数)|サイズ (バイト単位)|説明                                              |
 |:-------|------------------:|------------------:|:-------------------------------------------------|
 |大きさ  |                +00|                4 B|コメントの長さです。符号無し32ビットで指定します。|
@@ -134,6 +140,7 @@ Describes types of keys of Yencon.
  * テキスト形式での型終了子: 「"」
  * 文字列を表します。
  * テキスト形式では以下の形式でエスケープされています。
+
 |エスケープ文字|実際の文字|
 |:------------:|:--------:|
 |\y            |\         |
@@ -144,7 +151,9 @@ Describes types of keys of Yencon.
 |\t            |(タブ)    |
 |\n            |(改行, LF)|
 |\r            |(改行, CR)|
+
  * バイナリ形式では以下の様に表します。
+
 |名前  |オフセット (16進数)|サイズ (バイト単位)|説明                                            |
 |:-----|------------------:|------------------:|:-----------------------------------------------|
 |大きさ|                +00|                4 B|文字列の長さです。符号無し32ビットで指定します。|
